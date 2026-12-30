@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Classes;
 
 use RuntimeException;
+
 use function is_array;
 use function sprintf;
 
@@ -18,7 +19,8 @@ readonly class RemoteData_Zabbix
         #[\SensitiveParameter] private string $basicAuthPass = '',
         private bool $verifySsl = true,
         private int $connectTimeout = 5,
-    ) {}
+    ) {
+    }
 
     public static function fromConfig(array $config): self
     {
@@ -102,7 +104,7 @@ readonly class RemoteData_Zabbix
             return $a <=> $b; // keep original API order for ties (stable)
         });
 
-        return array_map(static fn(int $i): mixed => $records[$i], $index);
+        return array_map(static fn (int $i): mixed => $records[$i], $index);
     }
 
     private function fetchArray(string $method, array $params): array

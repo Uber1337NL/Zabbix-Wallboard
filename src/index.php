@@ -43,7 +43,7 @@ if (!function_exists('validateInput')) {
         return match ($type) {
             'int' => filter_var($value, FILTER_VALIDATE_INT) !== false ? (int)$value : $default,
             'array' => array_map(
-                static fn($item): string => is_string($item) ? htmlspecialchars($item, ENT_QUOTES, 'UTF-8') : (string)$item,
+                static fn ($item): string => is_string($item) ? htmlspecialchars($item, ENT_QUOTES, 'UTF-8') : (string)$item,
                 is_array($value) ? $value : [$value]
             ),
             'bool' => filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default,
@@ -63,7 +63,7 @@ if ($groupIdRaw !== null) {
         $validGroupIds = array_map('strval', array_column($hostgroups, 'groupid'));
         $filteredIds = array_values(array_filter(
             $groupIdRaw,
-            fn($id): bool => in_array($id, $validGroupIds, true)
+            fn ($id): bool => in_array($id, $validGroupIds, true)
         ));
 
         if (!empty($filteredIds)) {

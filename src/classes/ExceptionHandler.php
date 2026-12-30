@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Classes;
 
 use Throwable;
+
 use function defined;
 
 readonly class ExceptionHandler
@@ -14,7 +15,8 @@ readonly class ExceptionHandler
     public function __construct(
         private string $scriptPath = '/index.php',
         private array $displayConfig = []
-    ) {}
+    ) {
+    }
 
     public function error(Throwable $error): void
     {
